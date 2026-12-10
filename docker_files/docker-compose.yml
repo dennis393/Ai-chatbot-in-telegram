@@ -1,7 +1,8 @@
 services:
   db:
     image: postgres:16
-    env_file: .env
+    env_file:
+      - ../main_files/.env
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -9,29 +10,17 @@ services:
       interval: 5s
       retries: 5
 
-  api:
-    build: .
-    dns:
-      - 168.63.129.16
-    env_file: .env
-    ports:
-      - "8000:8000"
-    depends_on:
-      db:
-        condition: service_healthy
-    restart: unless-stopped
-    command: sh -c "alembic upgrade head && uvicorn main:app --host 0.0.0.0 --port 8000"
-
   bot:
-    build: .
-    env_file: .env
+    build:
+      context: ..
+      dockerfile: docker_files/Dockerfile
+    env_file:
+      - ../main_files/.env
     depends_on:
       db:
         condition: service_healthy
-      api:
-        condition: service_started
     restart: unless-stopped
-    command: python tg_bot.py
+    command: sh -c "cd /app && alembic -c docker_files/alembic.ini upgrade head && cd main_files && python main.py"
 
 volumes:
   pgdata:
