@@ -40,7 +40,7 @@ FastAPI используется только для управления async-
 ## Переменные окружения 
 (`.env`)
 
-## Запуск(через Docker)
+## Запуск через Docker(Работает)
 `git clone https://github.com/dennis393/Ai-chatbot-in-telegram.git`,
 `cd Ai-chatbot-in-telegram`,
 `cp .env.example .env   # заполнить значения, DB_HOST=db`,
